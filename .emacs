@@ -675,12 +675,22 @@ packages: 'foo 'bar"
 
 ;;;; Miscellaneous emacs settings
 
-(defun focus-shell (name)
+(defun focus-shell-shell (name)
   (interactive)
   (if (file-remote-p default-directory)
       (let ((default-directory "~"))
         (shell name))
     (shell name)))
+
+(defun focus-shell (name)
+  (interactive)
+  (let (_)
+    (defvar ghostel-buffer-name)
+    (let ((ghostel-buffer-name name))
+      (if (file-remote-p default-directory)
+          (let ((default-directory "~"))
+            (ghostel))
+        (ghostel)))))
 
 (defun interactive-partial (f &rest xs)
   (lambda ()
@@ -780,6 +790,20 @@ packages: 'foo 'bar"
   (global-set-key (kbd "s-f") (interactive-partial 'focus-shell "*shell eff*"))
   (global-set-key (kbd "s-g") (interactive-partial 'focus-shell "*shell gee*"))
   (global-set-key (kbd "s-r") 'revert-buffer))
+
+(defun rc-ghostel ()
+  (use-package ghostel :ensure t)
+
+  (use-package ghostel-project
+    :bind (:map project-prefix-map
+                ("m" . ghostel-project)
+                ("M" . ghostel-project-list-buffers))
+    :config
+    (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
+    (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t))
+
+  (custom-set-variables
+   '(ghostel-keymap-exceptions '("C-c" "C-x" "C-u" "C-h" "M-x" "M-:" "C-\\" "M-`"))))
 
 (defun yyyymmdd ()
   (interactive)
@@ -1215,6 +1239,7 @@ exec ~/bin/git-hook-pre-push
   (rc-osx)
   (rc-backups-and-autosave-directory "~/.emacs.d/backup")
   (rc-emacs-miscellany)
+  (rc-ghostel)
   (rc-anybar)
   ;; (rc-disable-mouse)
   (rc-emacs-slides)
