@@ -309,6 +309,7 @@ end
 
 local function teamsCall()
    hs.layout.apply({
+         {"Emacs", nil, external(), nil, nil, nil},
          {config.terminal, nil, external(), nil, nil, nil},
          {"com.microsoft.teams2", nil, laptop(), maximized, nil, nil},
    })

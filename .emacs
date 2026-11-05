@@ -682,7 +682,7 @@ packages: 'foo 'bar"
         (shell name))
     (shell name)))
 
-(defun focus-shell (name)
+(defun focus-shell-ghostel (name)
   (interactive)
   (let (_)
     (defvar ghostel-buffer-name)
@@ -691,6 +691,8 @@ packages: 'foo 'bar"
           (let ((default-directory "~"))
             (ghostel))
         (ghostel)))))
+
+(fset 'focus-shell 'focus-shell-shell)
 
 (defun interactive-partial (f &rest xs)
   (lambda ()
