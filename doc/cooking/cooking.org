@@ -63,6 +63,32 @@
 | 4:15 |     |         |     |      | swap       |
 #+tblfm: $4=($2+$3)/2
 
+**** 2026
+
+Prep started 12:00. Halved, brined overnight with salt, butter &
+rosemary under the skin. ~25lbs. Temperatures at the lid.
+
+| Time | Black | Green | Meat B | Meat G | Adjustment     | Note        |
+|------+-------+-------+--------+--------+----------------+-------------|
+| 1:30 |   415 |   315 |        |        | down           |             |
+| 2:00 |   400 |   400 |        |        | down           |             |
+| 2:45 |   330 |   325 |        |        | grn ε up       |             |
+| 2:55 |   350 |   370 |        |        | blk up         |             |
+| 3:00 |   345 |   390 |        |        | blk up         | coal gap    |
+| 3:10 |   355 |   405 |        |        | blk up, grn dn | more coal?  |
+| 3:30 |   360 |   405 |        |        | grn dn         |             |
+| 3:45 |   355 |   375 |        |        | grn ε dn       |             |
+| 3:55 |   365 |   365 |        |        |                |             |
+| 4:00 |       |       |    155 |    150 |                |             |
+| 4:10 |       |       |    150 |    140 | grn way up     | better temp |
+| 4:35 |       |   500 |    160 |    150 |                |             |
+#+tblfm: $4=($2+$3)/2
+
+Pulled out at 4:45 blk and 5:00 grn. Pretty good, maybe more smoke
+flavor? The slow & sear (grn) cooked slower than its lid temperature
+suggested, it's cool side is cooler. Right at the end it started to
+crisp too much, so ~425 at the lid is my guess.
+
 ** Staples
 
 - https://www.allrecipes.com/recipe/81548/roasted-chickpeas/
